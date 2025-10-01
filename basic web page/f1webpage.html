@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formula 1 Racing | The Ultimate Motorsport Experience</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #e10600; /* F1 Red */
+            --secondary: #1f1f1f; /* Dark Gray */
+            --accent: #ffffff; /* White */
+            --highlight: #ffde00; /* Yellow */
+            --text: #f5f5f5;
+            --dark-text: #333;
+        }
+
+        body {
+            background-color: var(--secondary);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.5)), url('https://c.ndtvimg.com/2025-03/9q9ifhg_lewis-hamilton_625x300_22_March_25.jpg?im=FeatureCrop,algorithm=dnn,width=1200,height=738');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(31, 31, 31, 0.9);
+            padding: 15px 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            max-width: 800px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--accent);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            border: 2px solid var(--primary);
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--primary);
+        }
+
+        section {
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 3px;
+            background-color: var(--primary);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .drivers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .driver-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .driver-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .driver-image {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .driver-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .driver-card:hover .driver-image img {
+            transform: scale(1.1);
+        }
+
+        .driver-info {
+            padding: 20px;
+        }
+
+        .driver-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .driver-info p {
+            color: var(--primary);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .race-schedule {
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .race-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .race-item:last-child {
+            border-bottom: none;
+        }
+
+        .race-date {
+            font-weight: bold;
+            color: var(--highlight);
+        }
+
+        .race-location {
+            font-size: 1.2rem;
+        }
+
+        .teams-section {
+            background-color: var(--primary);
+            color: var(--dark-text);
+        }
+
+        .teams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .team-card {
+            background-color: var(--accent);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .team-header {
+            background-color: var(--secondary);
+            color: var(--accent);
+            padding: 15px;
+            text-align: center;
+        }
+
+        .team-content {
+            padding: 20px;
+        }
+
+        .team-content ul {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .team-content li {
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .team-content li:last-child {
+            border-bottom: none;
+        }
+
+        footer {
+            background-color: #000;
+            padding: 50px 20px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+            padding: 0 15px;
+        }
+
+        .footer-column h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-size: 1.2rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--primary);
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            color: var(--accent);
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .drivers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">F1<span>RACING</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#drivers">Drivers</a></li>
+                <li><a href="#schedule">Schedule</a></li>
+                <li><a href="#teams">Teams</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="home">
+        <div class="hero-content">
+            <h1>Formula 1 Racing</h1>
+            <p>Experience the pinnacle of motorsport with the world's fastest racing cars and most skilled drivers</p>
+            <a href="#about" class="cta-button">Explore F1</a>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Formula 1</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Formula 1 is the highest class of international racing for open-wheel single-seater formula racing cars sanctioned by the Fédération Internationale de l'Automobile (FIA). The World Drivers' Championship, which became the FIA Formula One World Championship in 1981, has been one of the premier forms of racing around the world since its inaugural season in 1950.</p>
+                    <p>The formula one series features some of the world's most advanced racing cars, with hybrid power units that produce over 1000 horsepower. Races, known as Grands Prix, are held worldwide on purpose-built circuits and closed public roads.</p>
+                    <p>With global television audiences reaching hundreds of millions, Formula 1 is one of the world's most popular and prestigious sporting events.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://rtrsports.com/wp-content/uploads/2025/01/pexels-jonathanborba-29406740.jpg" alt="F1 Car">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="drivers">
+        <div class="container">
+            <div class="section-title">
+                <h2>Top Drivers</h2>
+            </div>
+            <div class="drivers-grid">
+                <div class="driver-card">
+                    <div class="driver-image">
+                        <img src="https://cdn-2.motorsport.com/images/amp/0qX8jQ86/s1200/lewis-hamilton-ferrari.webp" alt="Lewis Hamilton">
+                    </div>
+                    <div class="driver-info">
+                        <h3>Lewis Hamilton</h3>
+                        <p>Mercedes-AMG Petronas</p>
+                        <p>7-time World Champion</p>
+                    </div>
+                </div>
+                <div class="driver-card">
+                    <div class="driver-image">
+                        <img src="https://cdn-5.motorsport.com/images/amp/6xEwOk40/s1200/max-verstappen-red-bull-racing.webp" alt="Max Verstappen">
+                    </div>
+                    <div class="driver-info">
+                        <h3>Max Verstappen</h3>
+                        <p>Red Bull Racing</p>
+                        <p>2-time World Champion</p>
+                    </div>
+                </div>
+                <div class="driver-card">
+                    <div class="driver-image">
+                        <img src="https://cdn-3.motorsport.com/images/amp/6zQGnwkY/s1200/charles-leclerc-ferrari.webp" alt="Charles Leclerc">
+                    </div>
+                    <div class="driver-info">
+                        <h3>Charles Leclerc</h3>
+                        <p>Scuderia Ferrari</p>
+                        <p>F1 Race Winner</p>
+                    </div>
+                </div>
+                <div class="driver-card">
+                    <div class="driver-image">
+                        <img src="https://cdn-3.motorsport.com/images/amp/0mbB91z2/s1200/lando-norris-mclaren.webp" alt="Lando Norris">
+                    </div>
+                    <div class="driver-info">
+                        <h3>Lando Norris</h3>
+                        <p>McLaren F1 Team</p>
+                        <p>Rising Star</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="schedule">
+        <div class="container">
+            <div class="section-title">
+                <h1>Producers Chiranju Raj</h1>
+                <h2>2025 Race Schedule</h2>
+            </div>
+            <div class="race-schedule">
+                <div class="race-item">
+                    <div class="race-location">Bahrain Grand Prix</div>
+                    <div class="race-date">March 5</div>
+                </div>
+                <div class="race-item">
+                    <div class="race-location">Saudi Arabian Grand Prix</div>
+                    <div class="race-date">March 19</div>
+                </div>
+                <div class="race-item">
+                    <div class="race-location">Australian Grand Prix</div>
+                    <div class="race-date">April 2</div>
+                </div>
+                <div class="race-item">
+                    <div class="race-location">Monaco Grand Prix</div>
+                    <div class="race-date">May 28</div>
+                </div>
+                <div class="race-item">
+                    <div class="race-location">Canadian Grand Prix</div>
+                    <div class="race-date">June 18</div>
+                </div>
+                <div class="race-item">
+                    <div class="race-location">British Grand Prix</div>
+                    <div class="race-date">July 2</div>
+                </div>
+                <div class="race-item">
+                    <div class="race-location">Italian Grand Prix</div>
+                    <div class="race-date">September 3</div>
+                </div>
+                <div class="race-item">
+                    <div class="race-location">Singapore Grand Prix</div>
+                    <div class="race-date">September 17</div>
+                </div>
+                <div class="race-item">
+                    <div class="race-location">United States Grand Prix</div>
+                    <div class="race-date">October 22</div>
+                </div>
+                <div class="race-item">
+                    <div class="race-location">Abu Dhabi Grand Prix</div>
+                    <div class="race-date">November 26</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="teams" class="teams-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>F1 Teams</h2>
+            </div>
+            <div class="teams-grid">
+                <div class="team-card">
+                    <div class="team-header">
+                        <h3>Mercedes-AMG Petronas</h3>
+                    </div>
+                    <div class="team-content">
+                        <p>Based in Brackley, UK, Mercedes has dominated the hybrid era of Formula 1 with multiple constructor championships.</p>
+                        <ul>
+                            <li><strong>Drivers:</strong> Lewis Hamilton, George Russell</li>
+                            <li><strong>Championships:</strong> 8</li>
+                            <li><strong>Team Principal:</strong> Toto Wolff</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-header">
+                        <h3>Red Bull Racing</h3>
+                    </div>
+                    <div class="team-content">
+                        <p>Based in Milton Keynes, UK, Red Bull has emerged as a dominant force in recent seasons.</p>
+                        <ul>
+                            <li><strong>Drivers:</strong> Max Verstappen, Sergio Pérez</li>
+                            <li><strong>Championships:</strong> 5</li>
+                            <li><strong>Team Principal:</strong> Christian Horner</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-header">
+                        <h3>Scuderia Ferrari</h3>
+                    </div>
+                    <div class="team-content">
+                        <p>The oldest and most successful team in F1 history, based in Maranello, Italy.</p>
+                        <ul>
+                            <li><strong>Drivers:</strong> Charles Leclerc, Carlos Sainz</li>
+                            <li><strong>Championships:</strong> 16</li>
+                            <li><strong>Team Principal:</strong> Frédéric Vasseur</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About F1</a></li>
+                        <li><a href="#drivers">Drivers</a></li>
+                        <li><a href="#schedule">Race Schedule</a></li>
+                        <li><a href="#teams">Teams</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Follow F1</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li>Email: chiranjuraj@gmail.com</li>
+                        <li>Phone: +91 9799590405</li>
+                        <li>Address: F1 Headquarters, parul university, India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Formula 1 Racing. All rights reserved. This website is Design by Chiranju Raj.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.backgroundColor = 'rgba(31, 31, 31, 0.95)';
+            } else {
+                nav.style.backgroundColor = 'rgba(31, 31, 31, 0.9)';
+            }
+        });
+    </script>
+</body>
+</html>
